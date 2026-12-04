@@ -136,7 +136,7 @@ public class Board extends JPanel {
             for (int j = 0; j < Commons.ALIEN_COLUMNS; j++) {
 
                 var alien = new Alien(Commons.ALIEN_INIT_X + Commons.ALIEN_SEPARATOR * j,
-                        Commons.ALIEN_INIT_Y - Commons.ALIEN_SEPARATOR * i);
+                        Commons.ALIEN_INIT_Y + Commons.ALIEN_SEPARATOR * i);
                 this.aliens.add(alien);
             }
         }
@@ -298,7 +298,7 @@ public class Board extends JPanel {
      */
     private void update() {
 
-        if (deaths <= Commons.NUMBER_OF_ALIENS_TO_DESTROY) {
+        if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) {
 
             inGame = false;
             timer.stop();
