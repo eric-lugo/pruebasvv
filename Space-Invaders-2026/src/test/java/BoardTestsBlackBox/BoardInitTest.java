@@ -1,14 +1,14 @@
-package main.BoardTests;
+package BoardTestsBlackBox;
 
 import main.Board;
+import main.Commons;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import space_invaders.sprites.Alien;
 import space_invaders.sprites.Player;
 import space_invaders.sprites.Shot;
-import main.Commons;
-import space_invaders.sprites.Alien;
-import java.util.List;
 
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 

@@ -1,4 +1,4 @@
-package main.BoardTests;
+package BoardTestsBlackBox;
 
 import main.Board;
 import main.Commons;
@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import space_invaders.sprites.Alien;
 import space_invaders.sprites.Player;
 
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
