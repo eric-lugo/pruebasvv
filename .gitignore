@@ -36,3 +36,11 @@ build/
 
 ### Mac OS ###
 .DS_Store
+/Space-Invaders-2026/.idea/.gitignore
+/Space-Invaders-2026/.idea/compiler.xml
+/Space-Invaders-2026/.idea/encodings.xml
+/Space-Invaders-2026/.idea/jarRepositories.xml
+/Space-Invaders-2026/.idea/misc.xml
+/Space-Invaders-2026/out/artifacts/Space_Invaders_Original_jar/Space-Invaders-Original.jar
+/Space-Invaders-2026/.idea/artifacts/Space_Invaders_Original_jar.xml
+.idea/
