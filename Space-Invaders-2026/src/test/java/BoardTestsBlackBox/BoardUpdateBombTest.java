@@ -16,7 +16,6 @@ import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-
 class BoardUpdateBombTest {
 
     private static final int ALIEN_X = 150;
@@ -50,11 +49,9 @@ class BoardUpdateBombTest {
         return bomba;
     }
 
-
     private int centroJugadorX() { return player.getX() + Commons.PLAYER_WIDTH / 2; }
     private int centroJugadorY() { return player.getY() + Commons.PLAYER_HEIGHT / 2; }
 
-    /* update_bomb() es privado --> se invoca por reflexión. */
     private void ejecutarUpdateBomb() throws Exception {
         Method m = Board.class.getDeclaredMethod("update_bomb");
         m.setAccessible(true);
@@ -75,7 +72,7 @@ class BoardUpdateBombTest {
 
         int creadas = 0, noCreadas = 0;
         for (int i = 0; i < REPETICIONES; i++) {
-            bomba.setDestroyed(true);                 // sin bomba activa antes de cada tirada
+            bomba.setDestroyed(true);
             ejecutarUpdateBomb();
             if (!alien.getBomb().isDestroyed()) creadas++; else noCreadas++;
         }
@@ -86,7 +83,6 @@ class BoardUpdateBombTest {
                 () -> assertTrue(n > 0, "R2: alguna vez no debería haberse creado la bomba")
         );
     }
-
 
     @Test
     @DisplayName("CP-UB02 [R3]: alien no visible sin bomba activa -> nunca se crea una bomba")
@@ -112,7 +108,7 @@ class BoardUpdateBombTest {
     @DisplayName("CP-UB03 [R4]: bomba activa lejos del jugador y del suelo -> desciende BOMB_SPEED")
     void cpUb03_bombaDesciende() throws Exception {
         Alien alien = new Alien(ALIEN_X, ALIEN_Y);
-        alien.die();                                  // elimina el azar
+        alien.die();
         ponerAliens(alien);
         Alien.Bomb bomba = activarBomba(alien, ALIEN_X, 100);
         assertFalse(bomba.isDestroyed(), "precondición: la bomba debe estar activa");
@@ -140,7 +136,7 @@ class BoardUpdateBombTest {
 
         assertAll(
                 () -> assertTrue(player.isDying(), "A3: el jugador debe quedar destruido"),
-                () -> assertTrue(bomba.isDestroyed(), "(dominio) la bomba debe destruirse tras el impacto") //No se expresa formalmente en el documento que se destruye la bomba al impactar contra un jugador
+                () -> assertTrue(bomba.isDestroyed(), "(dominio) la bomba debe destruirse tras el impacto")
         );
     }
 
@@ -151,9 +147,11 @@ class BoardUpdateBombTest {
         alien.die();
         ponerAliens(alien);
         player.die();
-        int yInicial = centroJugadorY();
+        int yInicial = player.getY();
         Alien.Bomb bomba = activarBomba(alien, centroJugadorX(), yInicial);
         assertFalse(player.isVisible(), "precondición: el jugador debe estar no visible");
+        assertTrue(yInicial + Commons.BOMB_SPEED < LIMITE_SUELO,
+                "precondición: la bomba no debe alcanzar el suelo en este ciclo");
 
         ejecutarUpdateBomb();
 
@@ -170,7 +168,7 @@ class BoardUpdateBombTest {
         Alien alien = new Alien(ALIEN_X, ALIEN_Y);
         alien.die();
         ponerAliens(alien);
-        Alien.Bomb bomba = activarBomba(alien, 50, LIMITE_SUELO);   // lejos del jugador
+        Alien.Bomb bomba = activarBomba(alien, 50, LIMITE_SUELO);
         assertFalse(bomba.isDestroyed(), "precondición: la bomba debe estar activa");
 
         ejecutarUpdateBomb();
@@ -186,11 +184,10 @@ class BoardUpdateBombTest {
     void cpUb07_noSeCreaConBombaActiva() throws Exception {
         Alien alien = new Alien(ALIEN_X, ALIEN_Y);
         ponerAliens(alien);
-        Alien.Bomb bomba = activarBomba(alien, 50, 100);            // posición distinta a la del alien
+        Alien.Bomb bomba = activarBomba(alien, 50, 100);
         assertTrue(alien.isVisible(), "precondición: el alien debe estar visible");
         assertFalse(bomba.isDestroyed(), "precondición: la bomba debe estar activa");
 
-        // Ciclos posibles sin que la bomba llegue al suelo
         int ciclos = Math.min(50, (LIMITE_SUELO - 100) / Commons.BOMB_SPEED - 1);
         assertTrue(ciclos > 0, "precondición: debe haber al menos un ciclo");
 
