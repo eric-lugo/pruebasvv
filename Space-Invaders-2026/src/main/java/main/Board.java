@@ -308,10 +308,6 @@ public class Board extends JPanel {
             message = "Game won!";
         }
 
-        // Antes en vez de comprobar que se lograsen las muertes necesarias para acabar la partida, comprababa si
-        // habian habido msnos muertes de las necesraias
-
-
         // player
         this.player.act();
         update_shots();
@@ -373,6 +369,17 @@ public class Board extends JPanel {
             }else{
                 this.shot.die();
             }
+            /*
+            if (y < 0) {
+                deaths++;
+            } else {
+		            this.shot.setY(y);
+            }
+
+            Se ha invertido la condición de entrada en el if y se han eliminado sentencias incorrectas
+             deaths++; --> this.shot.setY(y);
+             this.shot.setY(y); --> this.shot.die();
+             */
         }
     }
 
@@ -417,7 +424,7 @@ public class Board extends JPanel {
                 }
             }
 
-            if (x <= Commons.BORDER_LEFT && direction != 1) {
+            if (x <= Commons.BORDER_LEFT && direction != 1) { // Se ha cambiado un != por un <=
 
                 direction = 1;
 
@@ -441,7 +448,7 @@ public class Board extends JPanel {
 
                 int y = alien.getY();
 
-                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) {
+                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) { // Se ha cambiado un * por un -
                     inGame = false;
                     message = "Invasion!";
                 }
@@ -505,14 +512,14 @@ public class Board extends JPanel {
 
                     var ii = new ImageIcon(explImg);
                     this.player.setImage(ii.getImage());
-                    this.player.setDying(true);
+                    this.player.setDying(true); // Se ha cambiado la sentencia this.shot.setDying(true); por this.player.setDying(true);
                     bomb.setDestroyed(true);
                 }
             }
 
             if (!bomb.isDestroyed()) {
 
-                bomb.setY(bomb.getY() + Commons.BOMB_SPEED);
+                bomb.setY(bomb.getY() + Commons.BOMB_SPEED); // Se ha cambiado la sentencia bomb.setY(bomb.getY() / Commons.BOMB_SPEED); por bomb.setY(bomb.getY() + Commons.BOMB_SPEED);
 
                 if (bomb.getY() >= Commons.GROUND - Commons.BOMB_HEIGHT) {
 
