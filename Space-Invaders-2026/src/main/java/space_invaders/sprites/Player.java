@@ -94,13 +94,13 @@ public class Player extends Sprite {
     }*/
 
     public void act(){
-        this.x = this.dx;
+        this.x += this.dx;
         if(this.x <= Commons.BORDER_LEFT){
             this.x = Commons.BORDER_LEFT;
         }
 
-        if(this.x >= Commons.BORDER_RIGHT - 2 * this.width){
-            this.x = Commons.BORDER_RIGHT - 2 * this.width;
+        if(this.x >= Commons.BOARD_WIDTH - 2 * this.width){
+            this.x = Commons.BOARD_WIDTH - 2 * this.width;
         }
     }
 
