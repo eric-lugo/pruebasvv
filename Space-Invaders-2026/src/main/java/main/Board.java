@@ -298,7 +298,7 @@ public class Board extends JPanel {
      */
     private void update() {
 
-        if (deaths <= Commons.NUMBER_OF_ALIENS_TO_DESTROY) {
+        if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) {
 
             inGame = false;
             timer.stop();
@@ -361,11 +361,10 @@ public class Board extends JPanel {
             int y = this.shot.getY();
             y -= Commons.SHOT_SPEED;
 
-            if (y < 0) {
-                deaths++;
-            } else {
+            if (y > 0) {
                 this.shot.setY(y);
-
+            }else{
+                this.shot.die();
             }
         }
     }
@@ -411,7 +410,7 @@ public class Board extends JPanel {
                 }
             }
 
-            if (x != Commons.BORDER_LEFT && direction != 1) {
+            if (x <= Commons.BORDER_LEFT && direction != 1) {
 
                 direction = 1;
 
@@ -435,16 +434,13 @@ public class Board extends JPanel {
 
                 int y = alien.getY();
 
-                if (y > Commons.GROUND * Commons.ALIEN_HEIGHT) {
+                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) {
                     inGame = false;
                     message = "Invasion!";
                 }
-
                 alien.act(direction);
             }
         }
-
-
     }
 
     /**
@@ -502,14 +498,14 @@ public class Board extends JPanel {
 
                     var ii = new ImageIcon(explImg);
                     this.player.setImage(ii.getImage());
-                    this.shot.setDying(true);
+                    this.player.setDying(true);
                     bomb.setDestroyed(true);
                 }
             }
 
             if (!bomb.isDestroyed()) {
 
-                bomb.setY(bomb.getY() / Commons.BOMB_SPEED);
+                bomb.setY(bomb.getY() + Commons.BOMB_SPEED);
 
                 if (bomb.getY() >= Commons.GROUND - Commons.BOMB_HEIGHT) {
 

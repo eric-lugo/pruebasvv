@@ -1,18 +1,17 @@
-package main.PlayerTests;
+package PlayerTestsBlackBox;
 
 import main.Commons;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import space_invaders.sprites.Player;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
-import space_invaders.sprites.Player;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

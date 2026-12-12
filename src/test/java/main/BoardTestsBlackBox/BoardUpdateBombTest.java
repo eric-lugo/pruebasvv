@@ -1,4 +1,4 @@
-package main.BoardTests;
+package main.BoardTestsBlackBox;
 
 import main.Board;
 import main.Commons;
