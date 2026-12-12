@@ -298,7 +298,7 @@ public class Board extends JPanel {
      */
     private void update() {
 
-        if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) {
+        if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) { /* if (deaths <= Commons.NUMBER_OF_ALIENS_TO_DESTROY) { -> se ha cambiado un signo < a un > */
 
             inGame = false;
             timer.stop();
@@ -361,11 +361,11 @@ public class Board extends JPanel {
             int y = this.shot.getY();
             y -= Commons.SHOT_SPEED;
 
-            if (y > 0) {
-                this.shot.setY(y);
+            if (y >= 0) {                    // Cambié la estructura del if de y < 0 a y >= 0
+                this.shot.setY(y);           // Cambié la sentencia de deaths++ por this.shot.setY(y)
             }else{
-                this.shot.die();
-            }
+                this.shot.die();             // Cambié la sentencia this.shot.setY(y); por this.shot.die();
+            }                                // En resumen invertí las condiciones de entrada al if y cambié las sentencias incorrectas
         }
     }
 
@@ -410,7 +410,7 @@ public class Board extends JPanel {
                 }
             }
 
-            if (x <= Commons.BORDER_LEFT && direction != 1) {
+            if (x <= Commons.BORDER_LEFT && direction != 1) { // He cambiado un != por un <=
 
                 direction = 1;
 
@@ -434,7 +434,7 @@ public class Board extends JPanel {
 
                 int y = alien.getY();
 
-                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) {
+                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) { // He cambiado un * por un -
                     inGame = false;
                     message = "Invasion!";
                 }
@@ -498,14 +498,14 @@ public class Board extends JPanel {
 
                     var ii = new ImageIcon(explImg);
                     this.player.setImage(ii.getImage());
-                    this.player.setDying(true);
+                    this.player.setDying(true); // He cambiado la sentencia  this.shot.setDying(true); por this.player.setDying(true);
                     bomb.setDestroyed(true);
                 }
             }
 
             if (!bomb.isDestroyed()) {
 
-                bomb.setY(bomb.getY() + Commons.BOMB_SPEED);
+                bomb.setY(bomb.getY() + Commons.BOMB_SPEED); // He cambiado la sentencia  bomb.setY(bomb.getY() / Commons.BOMB_SPEED); por bomb.setY(bomb.getY() + Commons.BOMB_SPEED);
 
                 if (bomb.getY() >= Commons.GROUND - Commons.BOMB_HEIGHT) {
 
