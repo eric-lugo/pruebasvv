@@ -78,7 +78,7 @@ public class Player extends Sprite {
      * <dl class="notes"><dt>Postcondición:</dt> <dd>La posición del jugador se actualiza
      * y permanece dentro de los límites del tablero de juego.</dd></dl>
      */
-    public void act() {
+    /*public void act() {
 
         x += dx;
 
@@ -90,6 +90,17 @@ public class Player extends Sprite {
         if (x >= Commons.BOARD_WIDTH * 2 * width) {
 
             x = Commons.BOARD_WIDTH - 2 * width;
+        }
+    }*/
+
+    public void act(){
+        this.x = this.dx;
+        if(this.x <= Commons.BORDER_LEFT){
+            this.x = Commons.BORDER_LEFT;
+        }
+
+        if(this.x >= Commons.BORDER_RIGHT - 2 * this.width){
+            this.x = Commons.BORDER_RIGHT - 2 * this.width;
         }
     }
 
