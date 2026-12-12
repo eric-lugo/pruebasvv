@@ -83,7 +83,7 @@ public class PlayerTest {
     @ParameterizedTest(name = "{0}: x={1}, dx={2} -> xEsperado={3}")
     @CsvSource({
             "CP-AP01, 5, -2,   5",
-            "CP-AP02, 5,  0,   2",
+            "CP-AP02, 5,  0,   5",
             "CP-AP03, 5,  2,   7",
             "CP-AP04, 179, -2, 177",
             "CP-AP05, 179,  0, 179",

@@ -135,8 +135,8 @@ public class Board extends JPanel {
         for (int i = 0; i < Commons.ALIEN_ROWS; i++) {
             for (int j = 0; j < Commons.ALIEN_COLUMNS; j++) {
 
-                var alien = new Alien(Commons.ALIEN_INIT_X + Commons.ALIEN_SEPARATOR * j,
-                        Commons.ALIEN_INIT_Y - Commons.ALIEN_SEPARATOR * i);
+                var alien = new Alien(Commons.ALIEN_INIT_X + Commons.ALIEN_SEPARATOR * j, // if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) {
+                        Commons.ALIEN_INIT_Y + Commons.ALIEN_SEPARATOR * i);
                 this.aliens.add(alien);
             }
         }
@@ -144,6 +144,8 @@ public class Board extends JPanel {
         this.player = new Player();
         this.shot = new Shot();
     }
+
+    // Antes restaba, lo que hacía que los aliens tuvieran cooordenadas negativas
 
     /**
      * {@summary <span class="alert-small">⛔🧪</span> Genera gráficamente los aliens en la interfaz en las posiciones indicadas.}
@@ -298,12 +300,17 @@ public class Board extends JPanel {
      */
     private void update() {
 
-        if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) { /* if (deaths <= Commons.NUMBER_OF_ALIENS_TO_DESTROY) { -> se ha cambiado un signo < a un > */
+        if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) { //  deaths <= NUMBER_OF_ALIENS_TO_DESTROY
+
 
             inGame = false;
             timer.stop();
             message = "Game won!";
         }
+
+        // Antes en vez de comprobar que se lograsen las muertes necesarias para acabar la partida, comprababa si
+        // habian habido msnos muertes de las necesraias
+
 
         // player
         this.player.act();
@@ -361,11 +368,11 @@ public class Board extends JPanel {
             int y = this.shot.getY();
             y -= Commons.SHOT_SPEED;
 
-            if (y >= 0) {                    // Cambié la estructura del if de y < 0 a y >= 0
-                this.shot.setY(y);           // Cambié la sentencia de deaths++ por this.shot.setY(y)
+            if (y > 0) {
+                this.shot.setY(y);
             }else{
-                this.shot.die();             // Cambié la sentencia this.shot.setY(y); por this.shot.die();
-            }                                // En resumen invertí las condiciones de entrada al if y cambié las sentencias incorrectas
+                this.shot.die();
+            }
         }
     }
 
@@ -410,7 +417,7 @@ public class Board extends JPanel {
                 }
             }
 
-            if (x <= Commons.BORDER_LEFT && direction != 1) { // He cambiado un != por un <=
+            if (x <= Commons.BORDER_LEFT && direction != 1) {
 
                 direction = 1;
 
@@ -434,7 +441,7 @@ public class Board extends JPanel {
 
                 int y = alien.getY();
 
-                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) { // He cambiado un * por un -
+                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) {
                     inGame = false;
                     message = "Invasion!";
                 }
@@ -498,14 +505,14 @@ public class Board extends JPanel {
 
                     var ii = new ImageIcon(explImg);
                     this.player.setImage(ii.getImage());
-                    this.player.setDying(true); // He cambiado la sentencia  this.shot.setDying(true); por this.player.setDying(true);
+                    this.player.setDying(true);
                     bomb.setDestroyed(true);
                 }
             }
 
             if (!bomb.isDestroyed()) {
 
-                bomb.setY(bomb.getY() + Commons.BOMB_SPEED); // He cambiado la sentencia  bomb.setY(bomb.getY() / Commons.BOMB_SPEED); por bomb.setY(bomb.getY() + Commons.BOMB_SPEED);
+                bomb.setY(bomb.getY() + Commons.BOMB_SPEED);
 
                 if (bomb.getY() >= Commons.GROUND - Commons.BOMB_HEIGHT) {
 

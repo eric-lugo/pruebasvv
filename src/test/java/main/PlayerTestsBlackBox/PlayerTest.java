@@ -9,6 +9,7 @@ import java.awt.event.KeyEvent;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -50,6 +51,8 @@ public class PlayerTest {
     }
 
 
+
+
     @Test
     public void testPlayerConstructor() {
         Player jugador = new Player();
@@ -58,6 +61,17 @@ public class PlayerTest {
         assertEquals(280, jugador.getY());
     }
 
+
+/*
+    @Test
+    public void testPlayerConstructor() {
+        Player jugador = new Player();
+
+        assertNotNull(jugador);
+    }
+
+
+ */
 
     @Test
     public void testInitPlayer(){

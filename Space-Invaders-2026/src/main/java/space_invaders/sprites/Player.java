@@ -78,20 +78,20 @@ public class Player extends Sprite {
      * <dl class="notes"><dt>Postcondición:</dt> <dd>La posición del jugador se actualiza
      * y permanece dentro de los límites del tablero de juego.</dd></dl>
      */
-    public void act() {
 
-        x += dx;
 
-        if (x <= 2) {
-
-            x = 2;
+    public void act(){
+        this.x += this.dx;
+        if(this.x <= Commons.BORDER_LEFT){ // Se ha cambiado x <= 2  a esta línea ! para respetar el márgen (5) definido en la especificación
+            this.x = Commons.BORDER_LEFT; // Se ha cambiado x = 2  a esta línea
         }
 
-        if (x >= Commons.BOARD_WIDTH * 2 * width) {
-
-            x = Commons.BOARD_WIDTH - 2 * width;
+        if(this.x >= Commons.BOARD_WIDTH - 2 * this.width){ // Se ha cambiado el operador '*' por '-'
+            this.x = Commons.BOARD_WIDTH - 2 * this.width; // Se ha cambiado el operador '*' por '-'
         }
     }
+
+
 
     /**
      * {@summary Maneja los eventos de pulsación de teclas para controlar el movimiento del jugador.}
@@ -134,7 +134,7 @@ public class Player extends Sprite {
 
         if (key == KeyEvent.VK_LEFT) {
 
-            dx = 2;
+            this.dx = 0; //Se ha cambiado la línea dx = 2 por esta
         }
 
         if (key == KeyEvent.VK_RIGHT) {
@@ -142,4 +142,8 @@ public class Player extends Sprite {
             dx = 0;
         }
     }
+
+    // Antes en vez de cambiar el valor del desplazamiento a x lo cambiaba a 2
 }
+
+
