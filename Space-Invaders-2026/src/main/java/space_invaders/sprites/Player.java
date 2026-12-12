@@ -78,7 +78,7 @@ public class Player extends Sprite {
      * <dl class="notes"><dt>Postcondición:</dt> <dd>La posición del jugador se actualiza
      * y permanece dentro de los límites del tablero de juego.</dd></dl>
      */
-    public void act() {
+    /*public void act() {
 
         x += dx;
 
@@ -91,7 +91,20 @@ public class Player extends Sprite {
 
             x = Commons.BOARD_WIDTH - 2 * width;
         }
+    }*/
+
+    public void act(){
+        this.x += this.dx;
+        if(this.x <= Commons.BORDER_LEFT){
+            this.x = Commons.BORDER_LEFT;
+        }
+
+        if(this.x >= Commons.BOARD_WIDTH - 2 * this.width){
+            this.x = Commons.BOARD_WIDTH - 2 * this.width;
+        }
     }
+
+
 
     /**
      * {@summary Maneja los eventos de pulsación de teclas para controlar el movimiento del jugador.}
@@ -134,7 +147,8 @@ public class Player extends Sprite {
 
         if (key == KeyEvent.VK_LEFT) {
 
-            dx = 0; // dx = 2
+            //dx = 2;
+            this.dx = 0;
         }
 
         if (key == KeyEvent.VK_RIGHT) {

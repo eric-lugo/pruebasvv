@@ -1,4 +1,4 @@
-package main;
+package main.AlienTestBlackBox;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
