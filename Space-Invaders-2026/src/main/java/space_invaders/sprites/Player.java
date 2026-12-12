@@ -142,4 +142,8 @@ public class Player extends Sprite {
             dx = 0;
         }
     }
+
+    // Antes en vez de cambiar el valor del desplazamiento a x lo cambiaba a 2
 }
+
+

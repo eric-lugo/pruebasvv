@@ -135,8 +135,8 @@ public class Board extends JPanel {
         for (int i = 0; i < Commons.ALIEN_ROWS; i++) {
             for (int j = 0; j < Commons.ALIEN_COLUMNS; j++) {
 
-                var alien = new Alien(Commons.ALIEN_INIT_X + Commons.ALIEN_SEPARATOR * j,
-                        Commons.ALIEN_INIT_Y - Commons.ALIEN_SEPARATOR * i);
+                var alien = new Alien(Commons.ALIEN_INIT_X + Commons.ALIEN_SEPARATOR * j, // if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) {
+                        Commons.ALIEN_INIT_Y + Commons.ALIEN_SEPARATOR * i);
                 this.aliens.add(alien);
             }
         }
@@ -144,6 +144,8 @@ public class Board extends JPanel {
         this.player = new Player();
         this.shot = new Shot();
     }
+
+    // Antes restaba, lo que hacía que los aliens tuvieran cooordenadas negativas
 
     /**
      * {@summary <span class="alert-small">⛔🧪</span> Genera gráficamente los aliens en la interfaz en las posiciones indicadas.}
@@ -298,12 +300,17 @@ public class Board extends JPanel {
      */
     private void update() {
 
-        if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) {
+        if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) { //  deaths <= NUMBER_OF_ALIENS_TO_DESTROY
+
 
             inGame = false;
             timer.stop();
             message = "Game won!";
         }
+
+        // Antes en vez de comprobar que se lograsen las muertes necesarias para acabar la partida, comprababa si
+        // habian habido msnos muertes de las necesraias
+
 
         // player
         this.player.act();
