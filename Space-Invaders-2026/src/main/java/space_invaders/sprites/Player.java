@@ -134,7 +134,7 @@ public class Player extends Sprite {
 
         if (key == KeyEvent.VK_LEFT) {
 
-            dx = 0;
+            dx = 0; // dx = 2
         }
 
         if (key == KeyEvent.VK_RIGHT) {
@@ -142,4 +142,8 @@ public class Player extends Sprite {
             dx = 0;
         }
     }
+
+    // Antes en vez de cambiar el valor del desplazamiento a x lo cambiaba a 2
 }
+
+
