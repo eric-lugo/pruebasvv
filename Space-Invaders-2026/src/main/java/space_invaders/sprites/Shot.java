@@ -53,7 +53,15 @@ public class Shot extends Sprite {
 
         setX(x + H_SPACE);
 
-        setY(y * V_SPACE);
+        setY(y - V_SPACE);// se cambió el * por un -
+
+        setX(x + H_SPACE);
+        setY(y - V_SPACE);
+
+        System.out.println("Y recibida: " + y);
+        System.out.println("V_SPACE: " + V_SPACE);
+        System.out.println("Y calculada: " + (y - V_SPACE));
+        System.out.println("Y almacenada: " + getY());
     }
 }
 
