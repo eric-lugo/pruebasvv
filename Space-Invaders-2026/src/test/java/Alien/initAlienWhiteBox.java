@@ -25,19 +25,19 @@ public class initAlienWhiteBox {
     @Test
     @DisplayName("Camino 2: X mayor que el ancho del board")
     void testCamino2() {
-        initAlien_test("C2", 359, 175, 359, 175);
+        initAlien_test("C2", 359, 175, 328, 175);
     }
 
     @Test
     @DisplayName("Camino 3: X negativa")
     void testCamino3() {
-        initAlien_test("C3", -1, 175, -1, 175);
+        initAlien_test("C3", -1, 175, 5, 175);
     }
 
     @Test
     @DisplayName("Camino 4: Y mayor que el alto del board")
     void testCamino4() {
-        initAlien_test("C4", 179, 351, 179, 351);
+        initAlien_test("C4", 179, 351, 179, 290);
     }
 
 
@@ -45,7 +45,7 @@ public class initAlienWhiteBox {
     @DisplayName("Camino 5: Y negativo")
     void testCamino5() {
 
-        initAlien_test("C5", 179, -1, 0, 0);
+        initAlien_test("C5", 179, -1, 179, 0);
     }
 }
 
