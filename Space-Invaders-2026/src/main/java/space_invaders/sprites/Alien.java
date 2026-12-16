@@ -67,7 +67,7 @@ public class Alien extends Sprite {
 
         bomb = new Bomb(x, y);
 
-        var alienImg = "src/main/resources/images/alien.png";
+        var alienImg = "Space-Invaders-2026/src/main/resources/images/alien.png";
         var ii = new ImageIcon(alienImg);
 
         setImage(ii.getImage());
@@ -144,7 +144,7 @@ public class Alien extends Sprite {
                 this.y = Commons.BOARD_HEIGHT;
             }
 
-            var bombImg = "src/main/resources/images/bomb.png";
+            var bombImg = "Space-Invaders-2026/src/main/resources/images/bomb.png";
             var ii = new ImageIcon(bombImg);
             setImage(ii.getImage());
         }
