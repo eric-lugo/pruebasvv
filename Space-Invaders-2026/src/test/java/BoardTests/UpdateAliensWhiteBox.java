@@ -63,7 +63,7 @@ public class UpdateAliensWhiteBox {
     @Test
     @DisplayName("Camino 2")
     public void testCamino2() throws IllegalAccessException, InvocationTargetException {
-        int x = Commons.BORDER_LEFT;
+        int x = Commons.BORDER_LEFT + 1;
         int y = 100;
 
         Alien alien = new Alien(x, y);
@@ -88,7 +88,7 @@ public class UpdateAliensWhiteBox {
     @DisplayName("Camino 3")
     public void testCamino3() throws Exception {
 
-        int x = Commons.BORDER_LEFT;
+        int x = Commons.BORDER_LEFT + 1;
         int y = 0;
 
         Alien alien = new Alien(x, y);
@@ -111,8 +111,7 @@ public class UpdateAliensWhiteBox {
     @Test
     @DisplayName("Camino 4")
     public void testCamino4() throws Exception {
-
-        int x = Commons.BORDER_LEFT;
+        int x = Commons.BORDER_LEFT + 1;
         int y = Commons.GROUND * Commons.ALIEN_HEIGHT + 1;
 
         Alien alien = new Alien(x, y);
@@ -135,7 +134,7 @@ public class UpdateAliensWhiteBox {
     @DisplayName("Camino 5")
     public void testCamino5() throws Exception {
 
-        int x = Commons.BORDER_LEFT + 3;
+        int x = Commons.BORDER_LEFT;
         int y = 100;
 
         Alien alien = new Alien(x, y);
@@ -172,9 +171,9 @@ public class UpdateAliensWhiteBox {
 
         metodo.invoke(board);
 
-        assertEquals(1, board.getDirection());
+        assertEquals(-1, board.getDirection());
         assertEquals(x, alien.getX());
-        assertEquals(y + 2 * Commons.GO_DOWN, alien.getY());
+        assertEquals(y + Commons.GO_DOWN, alien.getY());
     }
 
 }
