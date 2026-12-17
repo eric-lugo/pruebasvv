@@ -143,7 +143,7 @@ public class UpdateBombWhiteBox {
 
         assertAll(
                 () -> assertTrue(bomb.isDestroyed(), "la bomba debe destruirse tras impactar"),
-                () -> assertTrue(board.getShot().isDying(), "el shoot debe quedar en estado dying al impactar")
+                () -> assertTrue(board.getPlayer().isDying(), "el shoot debe quedar en estado dying al impactar") //Jugador muere en vez de shot
         );
     }
 
@@ -161,7 +161,7 @@ public class UpdateBombWhiteBox {
         ejecutarUpdateBomb();
 
         assertAll(
-                () -> assertEquals(100 / Commons.BOMB_SPEED, bomb.getY(), "la posición Y de la bomba debe actualizarse"),
+                () -> assertEquals(100 + Commons.BOMB_SPEED, bomb.getY(), "la posición Y de la bomba debe actualizarse"), // Cambio de / por +
                 () -> assertFalse(bomb.isDestroyed(), "la bomba no ha llegado al suelo y debe seguir activa")
         );
     }
