@@ -26,7 +26,7 @@ public class UpdateIntegrationTest {
 
         SwingUtilities.invokeAndWait(() -> board = new Board());
         board.getTimer().stop();
-        Player player = mock(Player.class);
+        Player player = spy(new Player());
         board.setPlayer(player);
         Method update = Board.class.getDeclaredMethod("update");
         update.setAccessible(true);
