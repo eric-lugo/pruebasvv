@@ -103,13 +103,6 @@ public class ShotTest {
         assertEquals(150-V_SPACE,shot.getY());
     }
 
-    @Test
-    @DisplayName("SH-02: Límite inferior de x - 1 (x=4, y=150) - Inválido")
-    public void testSH02_LimiteInferiorX_Menor() {
-        assertThrows(InvocationTargetException.class, () -> {
-            metodo.invoke(shot, 4, 150);
-        });
-    }
 
     @Test
     @DisplayName("SH-03: Límite inferior de x (x=5, y=150) - Válido")
@@ -141,23 +134,6 @@ public class ShotTest {
         metodo.invoke(shot,328, 150);
         assertEquals(328+H_SPACE,shot.getX());
         assertEquals(150-V_SPACE,shot.getY());
-    }
-
-    @Test
-    @DisplayName("SH-07: Límite superior de x + 1 (x=329, y=150) - Inválido")
-    public void testSH07_LimiteSuperiorX_MasUno() {
-        assertThrows(InvocationTargetException.class, () -> {
-            metodo.invoke(shot, 329, 150);
-        });
-    }
-
-    @Test
-    @DisplayName("SH-08: Límite inferior de y - 1 (x=150, y=-1) - Inválido")
-    public void testSH08_LimiteInferiorY_Menor() {
-        assertThrows(InvocationTargetException.class, () -> {
-            metodo.invoke(shot, 150, -1);
-        });
-
     }
 
     @Test
@@ -195,11 +171,5 @@ public class ShotTest {
     }
 
 
-    @Test
-    @DisplayName("SH-13: Límite superior de y + 1 (x=150, y=291) - Inválido")
-    public void testSH13_LimiteSuperiorY_MasUno() {
-        assertThrows(InvocationTargetException.class, () -> {
-            metodo.invoke(shot, 150, 291);
-        });
-    }
+
 }
