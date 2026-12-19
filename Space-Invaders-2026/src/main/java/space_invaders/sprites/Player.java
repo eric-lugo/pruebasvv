@@ -79,17 +79,18 @@ public class Player extends Sprite {
      * y permanece dentro de los límites del tablero de juego.</dd></dl>
      */
 
-
     public void act(){
         this.x += this.dx;
-        if(this.x <= Commons.BORDER_LEFT){ // Se ha cambiado x <= 2  a esta línea ! para respetar el márgen (5) definido en la especificación
+        if(this.x <= Commons.BORDER_LEFT){ // Se ha cambiado x <= 2  a esta línea
             this.x = Commons.BORDER_LEFT; // Se ha cambiado x = 2  a esta línea
         }
 
-        if(this.x >= Commons.BOARD_WIDTH - 2 * this.width){ // Se ha cambiado el operador '*' por '-'
-            this.x = Commons.BOARD_WIDTH - 2 * this.width; // Se ha cambiado el operador '*' por '-'
+        if(this.x >= Commons.BOARD_WIDTH - 2 * this.width){ // Se ha cambiado el operador '-' por '*'
+            this.x = Commons.BOARD_WIDTH - 2 * this.width; // Se ha cambiado el operador '-' por '*'
         }
     }
+
+
 
 
 

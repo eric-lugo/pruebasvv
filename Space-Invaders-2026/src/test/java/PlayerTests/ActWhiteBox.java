@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ActWhiteBox {
 
-    private static final int X_MINIMA = 2;
+    private static final int X_MINIMA = 5;
     private static final int X_MAXIMA = Commons.BOARD_WIDTH - 2 * Commons.PLAYER_WIDTH;
 
     private Player player;
@@ -40,7 +40,7 @@ public class ActWhiteBox {
     }
 
     @Test
-    @DisplayName("C2: [1,2,3,5] x<= 2 -> x = 2")
+    @DisplayName("C2: [1,2,3,5] x<= 5 -> x = 5")
 
     void c2_resetLimiteIzquierdo(){
         player.setX(1);
