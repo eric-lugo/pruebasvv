@@ -95,7 +95,4 @@ public class BoardInitTest {
 
         assertNotNull(shot, "El objeto Shot debe estar instanciado tras la inicializaci�n del tablero.");
     }
-
-
-
 }
