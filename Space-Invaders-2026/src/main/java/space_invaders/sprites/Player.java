@@ -143,7 +143,7 @@ public class Player extends Sprite {
         }
     }
 
-    // Antes en vez de cambiar el valor del desplazamiento a x lo cambiaba a 2
+
 }
 
 
