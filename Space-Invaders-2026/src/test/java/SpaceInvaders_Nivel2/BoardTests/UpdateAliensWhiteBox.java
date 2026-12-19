@@ -1,4 +1,4 @@
-package BoardTests;
+package SpaceInvaders_Nivel2.BoardTests;
 
 import main.Board;
 import main.Commons;

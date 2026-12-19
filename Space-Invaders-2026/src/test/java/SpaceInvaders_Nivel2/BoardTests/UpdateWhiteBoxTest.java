@@ -1,4 +1,4 @@
-package BoardTests;
+package SpaceInvaders_Nivel2.BoardTests;
 
 import main.Board;
 import org.junit.jupiter.api.DisplayName;
@@ -19,7 +19,7 @@ public class UpdateWhiteBoxTest {
             updateMethod.setAccessible(true);
             updateMethod.invoke(board);
         } catch (Exception e) {
-            throw new RuntimeException("Error al invocar el método privado update()", e);
+            throw new RuntimeException("Error al invocar el mï¿½todo privado update()", e);
         }
     }
 
@@ -88,6 +88,6 @@ public class UpdateWhiteBoxTest {
         invokeUpdatePrivate(board);
 
         assertFalse(getInGamePrivate(board), "El estado del juego (inGame) debe pasar a false al alcanzarse la victoria (deaths >= 24).");
-        assertEquals("Game won!", getMessagePrivate(board), "El mensaje de finalización debe ser exactamente 'Game won!'.");
+        assertEquals("Game won!", getMessagePrivate(board), "El mensaje de finalizaciï¿½n debe ser exactamente 'Game won!'.");
     }
 }

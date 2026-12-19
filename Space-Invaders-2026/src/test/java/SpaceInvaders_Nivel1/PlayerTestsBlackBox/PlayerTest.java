@@ -1,4 +1,4 @@
-package PlayerTestsBlackBox;
+package SpaceInvaders_Nivel1.PlayerTestsBlackBox;
 
 import main.Commons;
 import org.junit.jupiter.api.BeforeEach;

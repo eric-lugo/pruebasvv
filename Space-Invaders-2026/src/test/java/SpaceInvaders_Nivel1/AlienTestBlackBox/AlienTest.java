@@ -1,4 +1,4 @@
-package AlienTestBlackBox;
+package SpaceInvaders_Nivel1.AlienTestBlackBox;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;

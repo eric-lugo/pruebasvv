@@ -1,4 +1,4 @@
-package PlayerTests;
+package SpaceInvaders_Nivel2.PlayerTests;
 
 
 import org.junit.jupiter.api.DisplayName;

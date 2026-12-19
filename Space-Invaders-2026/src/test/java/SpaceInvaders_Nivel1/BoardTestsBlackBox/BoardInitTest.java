@@ -1,4 +1,4 @@
-package BoardTestsBlackBox;
+package SpaceInvaders_Nivel1.BoardTestsBlackBox;
 
 import main.Board;
 import main.Commons;
