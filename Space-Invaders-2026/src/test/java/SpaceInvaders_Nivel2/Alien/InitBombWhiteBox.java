@@ -1,4 +1,4 @@
-package Alien;
+package SpaceInvaders_Nivel2.Alien;
 
 import main.Commons;
 import org.junit.jupiter.api.BeforeEach;

@@ -1,4 +1,4 @@
-package Alien;
+package SpaceInvaders_Nivel2.Alien;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
