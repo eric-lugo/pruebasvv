@@ -1,4 +1,4 @@
-package IntegrationTests;
+package SpaceInvaders_Nivel4;
 
 import main.Board;
 import main.Commons;
@@ -62,7 +62,7 @@ public class GameInitIntegrationTest {
     }
 
     @Test
-    @DisplayName("Integración gameInit() -> Alien() -> initAlien()")
+    @DisplayName("Integraciï¿½n gameInit() -> Alien() -> initAlien()")
     void testMMPath1_IntegracionAliens() {
 
         Board board = new Board();
@@ -70,10 +70,10 @@ public class GameInitIntegrationTest {
 
         List<Alien> aliens = getAliensPrivate(board);
 
-        assertNotNull(aliens, "La lista 'aliens' no debe ser nula tras la ejecución de gameInit().");
+        assertNotNull(aliens, "La lista 'aliens' no debe ser nula tras la ejecuciï¿½n de gameInit().");
 
         assertEquals(Commons.ALIEN_ROWS * Commons.ALIEN_COLUMNS, aliens.size(),
-                "La integración debe crear exactamente 24 aliens (4 filas x 6 columnas).");
+                "La integraciï¿½n debe crear exactamente 24 aliens (4 filas x 6 columnas).");
 
         int index = 0;
 
@@ -97,7 +97,7 @@ public class GameInitIntegrationTest {
     }
 
     @Test
-    @DisplayName("Integración gameInit() -> Player() -> initPlayer()")
+    @DisplayName("Integraciï¿½n gameInit() -> Player() -> initPlayer()")
     void testMMPath2_IntegracionPlayer() {
 
         Board board = new Board();
@@ -105,13 +105,13 @@ public class GameInitIntegrationTest {
 
         Player player = getPlayerPrivate(board);
 
-        assertNotNull(player, "El objeto Player debe estar instanciado tras la ejecución de gameInit().");
+        assertNotNull(player, "El objeto Player debe estar instanciado tras la ejecuciï¿½n de gameInit().");
         assertEquals(179, player.getX(), "La coordenada X inicial debe ser 179.");
         assertEquals(280, player.getY(), "La coordenada Y inicial debe ser 280.");
     }
 
     @Test
-    @DisplayName("Integración gameInit() -> Shot()")
+    @DisplayName("Integraciï¿½n gameInit() -> Shot()")
     void testMMPath3_IntegracionShot() {
 
         Board board = new Board();
@@ -119,6 +119,6 @@ public class GameInitIntegrationTest {
 
         Shot shot = getShotPrivate(board);
 
-        assertNotNull(shot, "El objeto Shot debe estar instanciado tras la ejecución de gameInit().");
+        assertNotNull(shot, "El objeto Shot debe estar instanciado tras la ejecuciï¿½n de gameInit().");
     }
 }

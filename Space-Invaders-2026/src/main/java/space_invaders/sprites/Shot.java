@@ -47,7 +47,7 @@ public class Shot extends Sprite {
      */
     private void initShot(int x, int y) {
 
-        var shotImg = "src/main/resources/images/shot.png";
+        var shotImg = "Space-Invaders-2026/src/main/resources/images/shot.png";//"src/main/resources/images/shot.png";
         var ii = new ImageIcon(shotImg);
         setImage(ii.getImage());
 

@@ -1,4 +1,4 @@
-package IntegrationTests;
+package SpaceInvaders_Nivel4;
 
 import main.Board;
 import main.Commons;
@@ -34,7 +34,7 @@ public class BoardIntegrationTest {
     }
 
     @Test
-    @DisplayName("Integración Board() -> initBoard()")
+    @DisplayName("Integraciï¿½n Board() -> initBoard()")
     void testMMPath1_IntegracionInitBoard() throws Exception {
 
         SwingUtilities.invokeAndWait(() -> {
@@ -66,7 +66,7 @@ public class BoardIntegrationTest {
     }
 
     @Test
-    @DisplayName("Integración Board() -> initBoard() -> gameInit() -> gameInit()")
+    @DisplayName("Integraciï¿½n Board() -> initBoard() -> gameInit() -> gameInit()")
     void testMMPath2_OrdenLlamadasYDobleEjecucionGameInit() throws Exception {
 
         SwingUtilities.invokeAndWait(() -> {

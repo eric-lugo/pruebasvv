@@ -1,11 +1,8 @@
-package IntegrationTests;
+package SpaceInvaders_Nivel4;
 
 
 import main.Board;
 import main.Commons;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import space_invaders.sprites.Alien;
 
@@ -14,7 +11,6 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 

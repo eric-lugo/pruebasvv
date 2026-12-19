@@ -1,4 +1,4 @@
-package IntegrationTests;
+package SpaceInvaders_Nivel4;
 
 import main.Board;
 import org.junit.jupiter.api.Test;
