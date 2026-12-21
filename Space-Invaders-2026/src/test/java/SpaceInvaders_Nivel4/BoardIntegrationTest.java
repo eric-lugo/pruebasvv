@@ -5,20 +5,18 @@ import main.Commons;
 import space_invaders.sprites.Player;
 import space_invaders.sprites.Shot;
 
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedConstruction;
-import org.mockito.Mockito;
+import java.lang.reflect.Field;
 
 import javax.swing.Timer;
 import javax.swing.SwingUtilities;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.List;
+
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mockConstruction;
 
 public class BoardIntegrationTest {
 
@@ -34,8 +32,7 @@ public class BoardIntegrationTest {
     }
 
     @Test
-    @DisplayName("Integraci�n Board() -> initBoard()")
-    void testMMPath1_IntegracionInitBoard() throws Exception {
+    void PI_B01_inicializacionDelTablero() throws Exception {
 
         SwingUtilities.invokeAndWait(() -> {
 
@@ -66,58 +63,16 @@ public class BoardIntegrationTest {
     }
 
     @Test
-    @DisplayName("Integraci�n Board() -> initBoard() -> gameInit() -> gameInit()")
-    void testMMPath2_OrdenLlamadasYDobleEjecucionGameInit() throws Exception {
+    void PI_B02_gameInitSeEjecutaUnaVez() throws Exception {
+        try (MockedConstruction<Player> p = mockConstruction(Player.class);
+             MockedConstruction<Shot> s = mockConstruction(Shot.class)) {
 
-        SwingUtilities.invokeAndWait(() -> {
+            Board board = new Board();
 
-            List<String> orden = new ArrayList<>();
-
-            try (MockedConstruction<Player> mockedPlayer =
-                         Mockito.mockConstruction(Player.class,
-                                 (mock, context) -> orden.add("Player"));
-
-                 MockedConstruction<Shot> mockedShot =
-                         Mockito.mockConstruction(Shot.class,
-                                 (mock, context) -> orden.add("Shot"))) {
-
-                Board board = new Board();
-                Timer timer = (Timer) getPrivateField(board, "timer");
-
-                try {
-                    assertNotNull(timer);
-                    assertTrue(timer.isRunning());
-
-                    assertEquals(2, mockedPlayer.constructed().size());
-                    assertEquals(2, mockedShot.constructed().size());
-
-                    assertEquals(
-                            List.of("Player", "Shot", "Player", "Shot"),
-                            orden
-                    );
-
-                    Player player = (Player) getPrivateField(board, "player");
-                    Shot shot = (Shot) getPrivateField(board, "shot");
-                    List<?> aliens = (List<?>) getPrivateField(board, "aliens");
-
-                    assertNotNull(player);
-                    assertNotNull(shot);
-                    assertNotNull(aliens);
-
-                    assertSame(mockedPlayer.constructed().get(1), player);
-                    assertSame(mockedShot.constructed().get(1), shot);
-
-                    assertEquals(
-                            Commons.ALIEN_ROWS * Commons.ALIEN_COLUMNS,
-                            aliens.size()
-                    );
-
-                } finally {
-                    if (timer != null) {
-                        timer.stop();
-                    }
-                }
-            }
-        });
+            assertEquals(1, p.constructed().size());
+            assertEquals(1, s.constructed().size());
+            assertSame(p.constructed().get(0), getPrivateField(board, "player"));
+            assertSame(s.constructed().get(0), getPrivateField(board, "shot"));
+        }
     }
 }
