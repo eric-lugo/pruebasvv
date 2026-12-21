@@ -65,7 +65,7 @@ public class Alien extends Sprite {
             this.y = y;
         }
 
-        bomb = new Bomb(x, y);
+        bomb = new Bomb(this.x, this.y); // Se ha cambiado bomb = new Bomb(x, y); por esta línea
 
         var alienImg = "Space-Invaders-2026/src/main/resources/images/alien.png"; //"src/main/resources/images/alien.png";
         var ii = new ImageIcon(alienImg);
