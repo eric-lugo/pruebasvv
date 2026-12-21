@@ -91,7 +91,7 @@ public class Board extends JPanel {
     public Board() {
 
         initBoard();
-        gameInit();
+        // Hemos quitado gameInit() que ya se llamaba en initBoard().
     }
 
     /**
