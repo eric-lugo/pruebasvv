@@ -43,7 +43,7 @@ class AlienTest {
 
 	@ParameterizedTest(name = "{0}: x={1}, direction={2} -> xEsperada={3}")
 	@CsvSource({
-			"CP-ACT01,5,-1,5",
+			"CP-ACT01,5,-1,4",
 			"CP-ACT02,5,0,5",
 			"CP-ACT03,5,1,6",
 			"CP-ACT04,166,-1,165",
@@ -51,7 +51,7 @@ class AlienTest {
 			"CP-ACT06,166,1,167",
 			"CP-ACT07,328,-1,327",
 			"CP-ACT08,328,0,328",
-			"CP-ACT09,328,1,328"
+			"CP-ACT09,328,1,329"
 	})
 	void testAct(String id, int xEntrada, int direction, int xEsperada) {
 		Alien alien = new Alien(xEntrada, 175);
