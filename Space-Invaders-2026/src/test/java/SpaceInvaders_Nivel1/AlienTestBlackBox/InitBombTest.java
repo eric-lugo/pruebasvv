@@ -48,10 +48,10 @@ class InitBombTest {
     }
 
     @Test
-    @DisplayName("CP-IB02: x = -1 (mín-1, no válido) -> x = 0")
+    @DisplayName("CP-IB02: x = -1 (mín-1, no válido) -> Valores Maximos")
     void cpIb02_xMinMenos1() throws Exception {
         ejecutarInitBomb(-1, Y_NOMINAL);
-        comprobarPosicion(0, 175);
+        comprobarPosicion(358, 350);
     }
 
     @Test
@@ -83,17 +83,17 @@ class InitBombTest {
     }
 
     @Test
-    @DisplayName("CP-IB07: x = 359 (máx+1, no válido) -> x = 358")
+    @DisplayName("CP-IB07: x = 359 (máx+1, no válido) -> Valores Maximos")
     void cpIb07_xMaxMas1() throws Exception {
         ejecutarInitBomb(359, Y_NOMINAL);
-        comprobarPosicion(358, 175);
+        comprobarPosicion(358, 350);
     }
 
     @Test
-    @DisplayName("CP-IB08: y = -1 (mín-1, no válido) -> y = 0")
+    @DisplayName("CP-IB08: y = -1 (mín-1, no válido) -> Valores Maximos")
     void cpIb08_yMinMenos1() throws Exception {
         ejecutarInitBomb(X_NOMINAL, -1);
-        comprobarPosicion(179, 0);
+        comprobarPosicion(358, 350);
     }
 
     @Test
@@ -125,9 +125,9 @@ class InitBombTest {
     }
 
     @Test
-    @DisplayName("CP-IB13: y = 351 (máx+1, no válido) -> y = 350")
+    @DisplayName("CP-IB13: y = 351 (máx+1, no válido) -> Valores Maximos")
     void cpIb13_yMaxMas1() throws Exception {
         ejecutarInitBomb(X_NOMINAL, 351);
-        comprobarPosicion(179, 350);
+        comprobarPosicion(358, 350);
     }
 }

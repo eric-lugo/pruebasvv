@@ -135,7 +135,7 @@ public class Alien extends Sprite {
 
             setDestroyed(true);
 
-            if (x<= Commons.BOARD_WIDTH && y<= Commons.BOARD_HEIGHT) {
+            if (x<= Commons.BOARD_WIDTH && y<= Commons.BOARD_HEIGHT && x>= 0 && y>=0) { // Hemos añadido x>= 0 && y>=0 para evitar valores negativos en la creacion de la bomba
                 this.x += x;
                 this.y += y;
             } else
